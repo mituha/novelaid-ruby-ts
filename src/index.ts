@@ -82,19 +82,20 @@ export function extractRubyText(text: string): string {
   if (!text) return '';
 
   const results: string[] = [];
-  let match;
 
-  // パイプあり
-  const pipeRegex = new RegExp(RUBY_PATTERNS.RUBY_WITH_PIPE);
-  while ((match = pipeRegex.exec(text)) !== null) {
-    results.push(match[2]);
-  }
+  // replace のコールバックを利用して、重複なく抽出する
+  // transformToHtml と同じ順序で処理することで、パイプありを優先する
+  let remaining = text;
 
-  // パイプなし
-  const noPipeRegex = new RegExp(RUBY_PATTERNS.RUBY_WITHOUT_PIPE);
-  while ((match = noPipeRegex.exec(text)) !== null) {
-    results.push(match[2]);
-  }
+  remaining = remaining.replace(RUBY_PATTERNS.RUBY_WITH_PIPE, (_, __, p2) => {
+    results.push(p2);
+    return ' '; // 抽出済み箇所を空白に置き換え
+  });
+
+  remaining.replace(RUBY_PATTERNS.RUBY_WITHOUT_PIPE, (_, __, p2) => {
+    results.push(p2);
+    return ' ';
+  });
 
   return results.join(' ');
 }
