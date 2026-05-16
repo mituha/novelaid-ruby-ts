@@ -1,10 +1,16 @@
 import { RUBY_PATTERNS } from './patterns';
 
 /**
- * 小説記法をHTMLに変換します。
+ * 小説記法（ルビ・傍点）をHTMLタグに変換します。
  * 
- * @param text 変換対象のテキスト
- * @returns HTML変換後のテキスト
+ * カクヨム記法およびなろう記法のルビ（`|親《ルビ》`、`漢字《ルビ》`）を `<ruby>` タグに、
+ * 傍点（`《《強調》》`）を `<span class="bouten">` タグに変換します。
+ * 
+ * @param text 変換対象のテキスト。
+ * @returns HTMLタグに置換された後の文字列。
+ * 
+ * @example
+ * transformToHtml('|親文字《ルビ》') // => '<ruby>親文字<rt>ルビ</rt></ruby>'
  */
 export function transformToHtml(text: string): string {
   if (!text) return '';
@@ -33,10 +39,13 @@ export function transformToHtml(text: string): string {
 }
 
 /**
- * ルビや傍点を削除し、親文字のみのプレーンテキストに変換します。
+ * テキスト内のルビや傍点の記法を削除し、親文字のみのプレーンテキストに変換します。
  * 
- * @param text 変換対象のテキスト
- * @returns プレーンテキスト
+ * @param text 変換対象のテキスト。
+ * @returns ルビ記法等が除去されたプレーンテキスト。
+ * 
+ * @example
+ * stripRuby('|親文字《ルビ》') // => '親文字'
  */
 export function stripRuby(text: string): string {
   if (!text) return '';

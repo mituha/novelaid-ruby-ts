@@ -1,6 +1,10 @@
 /**
  * novelaid-ruby
- * 小説用のルビおよび傍点処理ライブラリ
+ * 
+ * 小説執筆のためのルビ（ふりがな）および傍点処理ライブラリ。
+ * カクヨム記法やなろう記法に対応したパース、変換、抽出機能を提供します。
+ * 
+ * @packageDocumentation
  */
 
 export * from './core/patterns';

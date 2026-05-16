@@ -1,8 +1,16 @@
 import { RUBY_PATTERNS } from './patterns';
 
 /**
- * ルビ部分のみを抽出してテキストとして返します。
- * (読み上げ機能やルビ一覧作成用)
+ * テキストからルビ（読み）部分のみを抽出して連結した文字列を返します。
+ * 
+ * 読み上げ機能やルビ一覧の作成、検索インデックスの生成などに利用できます。
+ * パイプあり記法を優先的に処理し、重複して抽出されることを防止しています。
+ * 
+ * @param text 抽出対象のテキスト。
+ * @returns 抽出されたルビ部分をスペースで連結した文字列。
+ * 
+ * @example
+ * extractRubyText('|親文字《ルビ》と漢字《かんじ》') // => 'ルビ かんじ'
  */
 export function extractRubyText(text: string): string {
   if (!text) return '';
