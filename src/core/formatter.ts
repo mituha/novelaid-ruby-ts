@@ -1,4 +1,4 @@
-import { RUBY_PATTERNS } from './patterns';
+import { RUBY_PATTERNS, NOVEL_PATTERNS } from './patterns';
 
 /**
  * 小説記法（ルビ・傍点）をHTMLタグに変換します。
@@ -58,3 +58,18 @@ export function stripRuby(text: string): string {
 
   return processed;
 }
+
+/**
+ * テキスト内のすべての空白（全角・半角スペース、タブ等）および改行コードを除去します。
+ * 
+ * @param text 変換対象のテキスト。
+ * @returns 空白・改行が除去されたプレーンテキスト。
+ * 
+ * @example
+ * stripWhitespace('あいう えお\nかきく\u3000けこ') // => 'あいうえおかきくけこ'
+ */
+export function stripWhitespace(text: string): string {
+  if (!text) return '';
+  return text.replace(NOVEL_PATTERNS.WHITESPACE_AND_NEWLINE, '');
+}
+

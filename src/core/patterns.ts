@@ -57,6 +57,12 @@ export const DIALOGUE_PATTERNS = {
   DIALOGUE_DOUBLE: /『(.*?)』/g,
 
   /**
+   * セリフ行の開始判定。
+   * 行頭（または空白の後）が `「` または `『` で始まるパターン。
+   */
+  LINE_START: /^\s*[「『]/,
+
+  /**
    * Monaco Editor (Monarch) 用の正規表現パターン。
    * トークンの開始と終了を個別に判定するために利用します。
    */
@@ -91,6 +97,26 @@ export const NOVEL_PATTERNS = {
    * 全角スペース: `\u3000`。
    */
   FULL_WIDTH_SPACE: /\u3000/g,
+
+  /**
+   * 半角スペース。
+   */
+  HALF_WIDTH_SPACE: / /g,
+
+  /**
+   * 改行コード。
+   */
+  NEWLINE: /\n/g,
+
+  /**
+   * 全角・半角スペース、タブ、改行コード。
+   */
+  WHITESPACE_AND_NEWLINE: /[\s\u3000]/g,
+
+  /**
+   * セリフ行の開始判定。
+   */
+  DIALOGUE_LINE_START: DIALOGUE_PATTERNS.LINE_START,
 };
 
 /**

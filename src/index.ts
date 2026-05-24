@@ -10,3 +10,4 @@
 export * from './core/patterns';
 export * from './core/formatter';
 export * from './core/extractor';
+export * from './core/counter';

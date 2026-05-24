@@ -1,6 +1,6 @@
 {
   "name": "novelaid-ruby",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "novelaid-editor用ルビ関連ライブラリ",
   "author": "Mizuki Mituha",
   "repository": {
@@ -39,7 +39,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@microsoft/api-extractor": "^7.58.7",
-    "@types/node": "^24.12.3",
+    "@types/node": "^25.9.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
@@ -52,6 +52,6 @@
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",
     "vite-plugin-dts": "^5.0.0",
-    "vitest": "^3.0.5"
+    "vitest": "^4.1.7"
   }
 }
